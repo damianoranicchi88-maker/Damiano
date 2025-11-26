@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<title>Quiz Matematico - Vero o Falso</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f2f2f2; text-align: center; padding: 40px; }
+.container { background: white; padding: 20px; border-radius: 12px; max-width: 400px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+button { padding: 10px 20px; margin: 10px; font-size: 18px; border-radius: 8px; cursor: pointer; }
+#result { font-size: 22px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Quiz Matematico</h1>
+<p id="operation"></p>
+<button onclick="answer(true)">Vero</button>
+<button onclick="answer(false)">Falso</button>
+<p id="result"></p>
+</div>
+
+<script>
+let correctAnswer;
+
+function generateOperation() {
+    let a = Math.floor(Math.random() * 10) + 1;
+    let b = Math.floor(Math.random() * 10) + 1;
+    let real = a + b;
+    let displayed = real;
+
+    if (Math.random() > 0.5) {
+        displayed = real + (Math.random() > 0.5 ? 1 : -1);
+    }
+
+    correctAnswer = (displayed === real);
+    document.getElementById("operation").innerText = a + " + " + b + " = " + displayed;
+    document.getElementById("result").innerText = "";
+}
+
+function answer(userAnswer) {
+    if (userAnswer === correctAnswer) {
+        document.getElementById("result").innerText = "✔️ Corretto!";
+    } else {
+        document.getElementById("result").innerText = "❌ Sbagliato!";
+    }
+    setTimeout(generateOperation, 1000);
+}
+
+generateOperation();
+</script>
+</body>
+</html>
